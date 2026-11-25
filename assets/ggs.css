@@ -725,6 +725,8 @@ body#layout .footer-grid{display:block}
   .part-chip,a.chip{min-height:44px}
   .toc summary{min-height:44px}
   .share .icon-btn,.footer-brand .icon-btn{width:44px;height:44px}
+  .gg-faq summary{min-height:44px;align-items:center}
+  .tool-filters .chip{min-height:44px}
 }
 /* the narrowest phones: the Google preferred-source button moves out of the header (Google's own button stays in the footer) */
 @media (max-width:400px){
