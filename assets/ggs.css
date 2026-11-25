@@ -670,3 +670,68 @@ body#layout .footer-grid{display:block}
   .brand-emblem{width:32px;height:35px}
   .brand-name{font-size:16px;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ==========================================================
+   Phone layout (P7, 2026-11-26): phones up to 600 px only; desktop is unchanged.
+   Thumb-height bar (Call / WhatsApp / Get a quote), product catalogue and service lanes as
+   two-up cards, 44 px tap targets, and no sideways scroll from the footer credit.
+   ========================================================== */
+.gbar{display:none}
+@media (max-width:600px){
+  /* footer credit and "Want a site like this?" wrap instead of running off the screen */
+  .fb-credit{white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .footer-bottom a{display:inline-flex;align-items:center;min-height:44px}
+  /* header buttons 44 px */
+  .nav-actions .icon-btn,.search-trigger,.pref-src-head{width:44px!important;height:44px!important;min-width:44px}
+  .brand{min-height:44px}
+  /* thumb-height contact bar, in G.G.S colours */
+  .gbar{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;position:fixed;left:0;right:0;bottom:0;z-index:95;
+    background:var(--bg-elev);border-top:1px solid var(--line);box-shadow:0 -10px 24px -14px rgba(20,40,20,.35);padding-bottom:env(safe-area-inset-bottom)}
+  .gbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font:700 12.5px/1.1 var(--font-body);color:var(--text);text-decoration:none}
+  .gbar svg{width:22px;height:22px;flex:none}
+  .gbar .g-wa{background:var(--wa);color:#05290f}
+  .gbar .g-quote{background:var(--gold);color:var(--on-gold)}
+  .gbar a:active{filter:brightness(.94)}
+  .has-gbar{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .has-gbar .fab-wa{display:none}
+  .has-gbar .to-top{right:12px;bottom:calc(72px + env(safe-area-inset-bottom))}
+  .has-gbar.at-footer .to-top{bottom:calc(var(--lift,88px) + 60px)}
+  .to-top,.to-top .icon-btn{min-width:44px;min-height:44px}
+  /* service lanes: two-up tiles instead of four tall cards */
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .service{min-height:0;padding:16px 14px;gap:8px}
+  .service .num{display:none}
+  .service .ic{width:40px;height:40px;border-radius:12px}
+  .service h3{font-size:17px;margin:4px 0 0}
+  .service p{font-size:13.5px;line-height:1.45}
+  .service .go{top:12px;right:12px;width:32px;height:32px}
+  /* "why us" tiles: two-up as well; the big story tile and photo keep the full width */
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile-lg,.tile-img{grid-column:1/-1}
+  .tile:not(.tile-lg):not(.tile-img){padding:16px 14px}
+  .tile:not(.tile-lg):not(.tile-img) .ic{width:38px;height:38px;margin-bottom:10px}
+  .tile:not(.tile-lg):not(.tile-img) h3{font-size:16px}
+  .tile:not(.tile-lg):not(.tile-img) p{font-size:13.5px;line-height:1.45}
+  /* product catalogue: two cards side by side, Enquire button within thumb reach */
+  :where(.entry) .products_list .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  :where(.entry) .product_item h2{font-size:14.5px;padding:10px 10px 2px}
+  .product_item .product-tray{margin:6px 6px 0;border-radius:12px}
+  :where(.entry) .product_item .product-tray img{padding:8px}
+  .product_item .enquire{min-height:44px;margin:auto 8px 8px;padding:8px 6px;font-size:13px}
+  /* links and chips a thumb can hit */
+  .footer-list a,.footer-contact a,.parts-all,.crumbs a,.byline a{display:inline-flex;align-items:center;min-height:44px}
+  .crumbs{align-items:center}
+  .crumbs a{min-width:44px;justify-content:center}
+  .part-chip,a.chip{min-height:44px}
+  .toc summary{min-height:44px}
+  .share .icon-btn,.footer-brand .icon-btn{width:44px;height:44px}
+}
+/* the narrowest phones: the Google preferred-source button moves out of the header (Google's own button stays in the footer) */
+@media (max-width:400px){
+  .site-header .pref-src-head{display:none!important}
+  .site-header .container{padding:0 12px}
+  .nav-actions{gap:4px}
+  .brand{gap:7px}
+}
+@media print{.gbar{display:none!important}}
+body#layout .gbar{display:none}

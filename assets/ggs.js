@@ -471,3 +471,27 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
 })();
+
+/* Phone layout (P7, 2026-11-26): a thumb-height bar with Call, WhatsApp and Get a quote on phones (CSS shows it only up to 600 px).
+   The number and the WhatsApp link are read from the page itself (theme footer / chat button), so a change in Blogger carries over. */
+;(function () {
+  function add() {
+    if (document.querySelector('.gbar') || document.body.id === 'layout') return;
+    var tel = document.querySelector('a[href^="tel:"]'), wa = document.querySelector('.fab-wa[href*="wa.me"],a[href*="wa.me/"]');
+    if (!tel && !wa) return;
+    var I = {
+      call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+      wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+      quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'
+    };
+    var nav = document.createElement('nav');
+    nav.className = 'gbar'; nav.setAttribute('aria-label', 'Quick contact');
+    nav.innerHTML =
+      (tel ? '<a class="g-call" href="' + tel.getAttribute('href') + '">' + I.call + 'Call</a>' : '') +
+      (wa ? '<a class="g-wa" href="' + wa.getAttribute('href') + '" target="_blank" rel="noopener">' + I.wa + 'WhatsApp</a>' : '') +
+      '<a class="g-quote" href="/p/contact.html">' + I.quote + 'Get a quote</a>';
+    document.body.appendChild(nav);
+    document.body.classList.add('has-gbar');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
