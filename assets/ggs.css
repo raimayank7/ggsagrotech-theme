@@ -737,3 +737,13 @@ body#layout .footer-grid{display:block}
 }
 @media print{.gbar{display:none!important}}
 body#layout .gbar{display:none}
+
+/* Audit 3 Dec 2026 */
+/* "Read →" on article cards: a 40 px tall tap area */
+.card-meta .read{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+/* keyboard: search boxes show focus */
+.search-form:focus-within{box-shadow:inset 0 0 0 2px var(--gold)}
+input[type=search]:focus-visible,input[type=text]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* the floating "Let's chat" button must not cover the last lines or buttons at the end of a page */
+.site-footer{padding-bottom:96px}
+@media (min-width:1024px){main{padding-bottom:24px}}
