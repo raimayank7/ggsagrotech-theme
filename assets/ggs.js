@@ -495,3 +495,20 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
+
+/* Logo emblem (4 Dec 2026): Blogger now serves the uploaded logo picture as a small JPEG with no see-through
+   background, so the header and footer emblem looked blurry with grey/black blocks. Use our own vector emblem. */
+(function(){
+  var SRC = 'https://assets.ggsagrotech.com/assets/brand/ggs-emblem.svg';
+  function fix(){
+    var els = document.querySelectorAll('svg.brand-emblem');
+    for (var i = 0; i < els.length; i++){
+      var img = document.createElement('img');
+      img.className = 'brand-emblem';
+      img.src = SRC; img.alt = ''; img.width = 42; img.height = 46;
+      img.setAttribute('aria-hidden', 'true'); img.decoding = 'async';
+      els[i].parentNode.replaceChild(img, els[i]);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+})();

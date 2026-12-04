@@ -747,3 +747,6 @@ input[type=search]:focus-visible,input[type=text]:focus-visible{outline:2px soli
 /* the floating "Let's chat" button must not cover the last lines or buttons at the end of a page */
 .site-footer{padding-bottom:96px}
 @media (min-width:1024px){main{padding-bottom:24px}}
+
+/* Logo emblem as our own vector picture (see ggs.js, 4 Dec 2026) */
+img.brand-emblem{object-fit:contain;display:block}
